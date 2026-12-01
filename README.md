@@ -1,4 +1,4 @@
-# LapakUnimal 🎓🛍️
+# LapakUnimal 
 
 Marketplace barang bekas anak kos & perlengkapan kuliah antar mahasiswa **Universitas Malikussaleh (Unimal)**.
 
