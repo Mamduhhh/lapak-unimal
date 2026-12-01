@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Kondisi {
+  SEPERTI_BARU
+  BEKAS_BAIK
+  LAYAK_PAKAI
+}
+
+enum LokasiKampus {
+  BUKIT_INDAH
+  REULEUT
+  CUNDA
+  UTEUNKOT
+}
+
+enum StatusBarang {
+  TERSEDIA
+  TERJUAL
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  nim        String   @unique @db.VarChar(30)
+  nama       String   @db.VarChar(100)
+  email      String   @unique @db.VarChar(120)
+  password   String   @db.VarChar(255)
+  no_wa      String   @db.VarChar(25)
+  fakultas   String   @db.VarChar(100)
+  created_at DateTime @default(now())
+
+  items Item[]
+
+  @@map("users")
+}
+
+model Category {
+  id            Int    @id @default(autoincrement())
+  nama_kategori String @db.VarChar(100)
+
+  items Item[]
+
+  @@map("categories")
+}
+
+model Item {
+  id            Int          @id @default(autoincrement())
+  user_id       Int
+  category_id   Int
+  nama_barang   String       @db.VarChar(150)
+  harga         Int
+  kondisi       Kondisi
+  lokasi_kampus LokasiKampus
+  deskripsi     String       @db.Text
+  foto          String       @db.VarChar(255)
+  status        StatusBarang @default(TERSEDIA)
+  created_at    DateTime     @default(now())
+
+  user     User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [category_id], references: [id], onDelete: Restrict)
+
+  @@index([user_id])
+  @@index([category_id])
+  @@index([status])
+  @@map("items")
+}

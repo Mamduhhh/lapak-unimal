@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg2)"/>
+  <circle cx="140" cy="120" r="130" fill="#2563EB" fill-opacity="0.08"/>
+  <ellipse cx="400" cy="495" rx="190" ry="24" fill="#1E3A8A" fill-opacity="0.14"/>
+  <g transform="rotate(-6 310 300)">
+    <rect x="215" y="135" width="195" height="285" rx="14" fill="#1D4ED8"/>
+    <rect x="228" y="135" width="14" height="285" fill="#1E40AF"/>
+    <rect x="255" y="170" width="130" height="58" rx="8" fill="#EFF6FF"/>
+    <text x="320" y="205" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#1E3A8A">KALKULUS</text>
+    <text x="320" y="268" text-anchor="middle" font-family="serif" font-size="38" font-weight="bold" fill="#93C5FD">∫ f(x) dx</text>
+    <text x="320" y="385" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#DBEAFE">JILID 1 • EDISI 9</text>
+  </g>
+  <g transform="rotate(5 485 315)">
+    <rect x="390" y="150" width="195" height="285" rx="14" fill="#059669"/>
+    <rect x="403" y="150" width="14" height="285" fill="#065F46"/>
+    <rect x="430" y="185" width="130" height="58" rx="8" fill="#ECFDF5"/>
+    <text x="495" y="220" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#064E3B">KALKULUS</text>
+    <text x="495" y="285" text-anchor="middle" font-family="serif" font-size="36" font-weight="bold" fill="#A7F3D0">∑ ∂y/∂x</text>
+    <text x="495" y="400" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#D1FAE5">JILID 2 • PURCELL</text>
+  </g>
+</svg>
