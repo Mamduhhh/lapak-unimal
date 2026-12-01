@@ -21,10 +21,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useAuth } from "@/components/providers/auth-provider";
 import { cn } from "@/lib/utils";
 
-export function Navbar({ rightSlot }: { rightSlot?: React.ReactNode }) {
+export function Navbar() {
   const pathname = usePathname();
   const { user, loading, logout } = useAuth();
 
@@ -75,7 +76,7 @@ export function Navbar({ rightSlot }: { rightSlot?: React.ReactNode }) {
         </div>
 
         <div className="flex items-center gap-2">
-          {rightSlot}
+          <ThemeToggle />
 
           {!loading && user ? (
             <>
@@ -147,8 +148,7 @@ export function Navbar({ rightSlot }: { rightSlot?: React.ReactNode }) {
               <Button asChild size="sm" className="gap-1.5">
                 <Link href="/register">
                   <UserPlus className="h-4 w-4" />
-                  <span className="hidden xs:inline">Daftar</span>
-                  <span className="xs:hidden">Daftar</span>
+                  <span>Daftar</span>
                 </Link>
               </Button>
             </div>

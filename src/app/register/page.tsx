@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { FAKULTAS_UNIMAL } from "@/lib/utils";
 import { useAuth } from "@/components/providers/auth-provider";
 
@@ -88,9 +89,12 @@ export default function RegisterPage() {
             <ArrowLeft className="h-4 w-4" />
             Kembali ke Beranda
           </Link>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-            <GraduationCap className="h-3.5 w-3.5" />
-            Registrasi Mahasiswa
+          <div className="flex items-center gap-2">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+              <GraduationCap className="h-3.5 w-3.5" />
+              Registrasi Mahasiswa
+            </div>
+            <ThemeToggle />
           </div>
         </div>
 
