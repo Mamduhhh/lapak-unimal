@@ -91,7 +91,8 @@ export function ItemFormModal({
   }, [open, initialItem, categories]);
 
   const handleFileUpload = async (file: File) => {
-    if (!file.type.startsWith("image/")) {
+    const hasImageExt = /\.(jpe?g|jfif|png|webp|gif|svg|avif)$/i.test(file.name);
+    if (!file.type.startsWith("image/") && !hasImageExt) {
       toast.error("Mohon pilih file berformat gambar (JPG, PNG, WEBP, SVG).");
       return;
     }
@@ -106,12 +107,13 @@ export function ItemFormModal({
     setUploadingImage(true);
 
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-
       const res = await fetch("/api/upload", {
         method: "POST",
-        body: formData,
+        headers: {
+          "Content-Type": file.type || "application/octet-stream",
+          "x-file-name": encodeURIComponent(file.name),
+        },
+        body: file,
       });
 
       const data = await res.json();
