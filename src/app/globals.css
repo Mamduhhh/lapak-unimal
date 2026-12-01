@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 150 20% 99%;
+    --foreground: 160 35% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 35% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 35% 9%;
+    --primary: 158 84% 32%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 152 32% 94%;
+    --secondary-foreground: 160 55% 18%;
+    --muted: 150 18% 95%;
+    --muted-foreground: 160 12% 42%;
+    --accent: 152 38% 92%;
+    --accent-foreground: 158 76% 24%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 150 16% 88%;
+    --input: 150 16% 88%;
+    --ring: 158 84% 32%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 160 22% 6%;
+    --foreground: 150 20% 96%;
+    --card: 160 20% 9%;
+    --card-foreground: 150 20% 96%;
+    --popover: 160 20% 9%;
+    --popover-foreground: 150 20% 96%;
+    --primary: 156 72% 44%;
+    --primary-foreground: 160 35% 7%;
+    --secondary: 160 18% 15%;
+    --secondary-foreground: 150 25% 92%;
+    --muted: 160 16% 14%;
+    --muted-foreground: 155 12% 64%;
+    --accent: 158 28% 16%;
+    --accent-foreground: 154 68% 72%;
+    --destructive: 0 68% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 160 16% 18%;
+    --input: 160 16% 18%;
+    --ring: 156 72% 44%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
